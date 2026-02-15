@@ -1,0 +1,162 @@
+/* Favorites.css
+   Travel-style favorites: light, airy, “saved trips” vibe
+*/
+
+:root {
+  --page-max: 1100px;
+  --radius: 18px;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+  --border: rgba(15, 23, 42, 0.12);
+  --text: #0f172a;
+  --muted: rgba(15, 23, 42, 0.68);
+  --accent: #0ea5e9; /* sky */
+  --accent-2: #22c55e; /* green */
+}
+
+/* Page wrapper */
+.favorites {
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(16px, 3vw, 32px);
+}
+
+/* Centered header block */
+.favorites-header {
+  max-width: var(--page-max);
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.favorites h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.2vw, 2.4rem);
+  color: var(--text);
+  letter-spacing: 0.2px;
+  line-height: 1.15;
+}
+
+/* Optional subtext under title (add <p className="favorites-subtitle">) */
+.favorites-subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* Optional count pill (add <span className="favorites-count">) */
+.favorites-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(14, 165, 233, 0.22);
+  color: rgba(2, 132, 199, 0.95);
+  font-weight: 700;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+/* Container for your grid (use your existing .destinations-grid or .movies-grid) */
+.favorites-content {
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+
+/* Empty state card */
+.favorites-empty {
+  max-width: 720px;
+  margin: 22px auto 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(1200px 450px at 20% 0%, rgba(14, 165, 233, 0.16), transparent 55%),
+    radial-gradient(900px 420px at 90% 10%, rgba(34, 197, 94, 0.14), transparent 60%),
+    rgba(255, 255, 255, 0.75);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: clamp(20px, 4vw, 36px);
+  text-align: center;
+}
+
+.favorites-empty h2 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  letter-spacing: 0.2px;
+}
+
+.favorites-empty p {
+  margin: 0 auto;
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Optional: CTA button in empty state
+   Add <button className="favorites-cta">Explore destinations</button>
+*/
+.favorites-cta {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(14, 165, 233, 0.22);
+  background: rgba(14, 165, 233, 0.12);
+  color: rgba(2, 132, 199, 0.95);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.favorites-cta:hover {
+  transform: translateY(-1px);
+  background: rgba(14, 165, 233, 0.18);
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+.favorites-cta:active {
+  transform: translateY(0);
+}
+
+/* Subtle animation when items appear */
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Apply to your grid children
+   If your grid class is .destinations-grid, change this selector accordingly.
+*/
+.destinations-grid > *,
+.movies-grid > * {
+  animation: floatIn 260ms ease-out both;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .favorites-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .destinations-grid > *,
+  .movies-grid > * {
+    animation: none;
+  }
+}

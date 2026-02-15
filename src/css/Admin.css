@@ -1,0 +1,179 @@
+/* Admin.css – User management, same layout as Home/Favorites */
+
+:root {
+  --page-max: 1200px;
+  --admin-radius: 14px;
+  --admin-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  --admin-border: rgba(15, 23, 42, 0.12);
+  --admin-text: #0f172a;
+  --admin-muted: rgba(15, 23, 42, 0.65);
+  --admin-accent: #0ea5e9;
+  --admin-accent-soft: rgba(14, 165, 233, 0.15);
+  --admin-danger: #ef4444;
+  --admin-danger-soft: rgba(239, 68, 68, 0.12);
+  --admin-success: #22c55e;
+  --admin-success-soft: rgba(34, 197, 94, 0.15);
+}
+
+/* Page wrapper – full width like .home and .favorites */
+.admin {
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(16px, 3vw, 32px) 0;
+}
+
+/* Inner content – same max-width pattern as destinations-grid / search-form */
+.admin-content {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 16px 24px;
+}
+
+.admin-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.6rem, 2.2vw, 2.4rem);
+  color: var(--admin-text);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1.15;
+}
+
+.admin-subtitle {
+  margin: 0 0 24px;
+  font-size: 0.98rem;
+  color: var(--admin-muted);
+  line-height: 1.5;
+}
+
+.admin-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--admin-radius);
+  border: 1px solid var(--admin-border);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: var(--admin-shadow);
+  backdrop-filter: blur(10px);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.admin-table thead {
+  background: rgba(14, 165, 233, 0.08);
+  border-bottom: 2px solid var(--admin-border);
+}
+
+.admin-table th {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--admin-text);
+  letter-spacing: 0.03em;
+}
+
+.admin-table tbody tr {
+  border-bottom: 1px solid var(--admin-border);
+  transition: background 120ms ease;
+}
+
+.admin-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+  background: rgba(14, 165, 233, 0.04);
+}
+
+.admin-table td {
+  padding: 14px 16px;
+  color: var(--admin-text);
+  vertical-align: middle;
+}
+
+.admin-cell-username {
+  font-weight: 600;
+  color: var(--admin-text);
+}
+
+.admin-role-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.admin-role-user {
+  background: var(--admin-accent-soft);
+  color: #0369a1;
+}
+
+.admin-role-admin {
+  background: var(--admin-success-soft);
+  color: #15803d;
+}
+
+.admin-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, color 120ms ease;
+  border: 1px solid transparent;
+}
+
+.admin-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--admin-accent-soft);
+}
+
+.admin-btn-delete {
+  background: var(--admin-danger-soft);
+  color: var(--admin-danger);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.admin-btn-delete:hover {
+  background: rgba(239, 68, 68, 0.2);
+  transform: translateY(-1px);
+}
+
+.admin-btn-make-admin {
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+.admin-btn-make-admin:hover {
+  background: rgba(14, 165, 233, 0.22);
+  transform: translateY(-1px);
+}
+
+.admin-already-admin {
+  color: var(--admin-muted);
+  font-size: 0.9rem;
+}
+
+.admin-empty {
+  margin: 24px 0 0;
+  text-align: center;
+  color: var(--admin-muted);
+  font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+  .admin-table th,
+  .admin-table td {
+    padding: 10px 12px;
+    font-size: 0.88rem;
+  }
+
+  .admin-btn {
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
+}
